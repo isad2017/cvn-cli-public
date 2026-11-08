@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "CVN CLI Authentication",
+  "description": "Refresh the local cvn-cli session cache from your CVN and Clarivate JCR Chrome sessions.",
+  "version": "1.1.0",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu3NxK/ANivu5UDKNCE3CQtraUNVTVfnhF8CPhQtw28igW8HyMT6PsrqDyEK3ejTcgVS6zPsftmumD2N3hwGI2BEykk4Wpum86OMH7Dg1IZzA+29RsoTzok4hvEXUpf0YEVBk6+W1ieQ4pOAkB319XkglaC7uO9vw9myaCVrmtQFmSslf0ShZ94yf3GI5WYyzLFQfMN/vFfNiO1rlmSIzEwPjhV9MHMrd9In4fj2XipLLh+m5KPfThRlEbxv3PA0Ts7svE6IMXhKr0cuOSmmKXweygpD+okylOfqyTtE9Ne4KY1YLsA8mP3QXQrY1nIW8aivnqrEsTArEUuhe7rWLqwIDAQAB",
+  "permissions": ["cookies", "nativeMessaging"],
+  "host_permissions": [
+    "https://editor.cvn.fecyt.es/*",
+    "https://*.clarivate.com/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "action": {
+    "default_title": "Refresh cvn-cli sessions"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "cvn-cli.publication.v1",
+  "tipoCodigo": "020",
+  "titulo": "Synthetic publication example",
+  "soporteCodigo": "057",
+  "nombrePublicacion": "Communications of the Association for Information Systems",
+  "editorial": "",
+  "volumen": "59",
+  "paginas": "",
+  "fecha": "01/2026",
+  "doi": "",
+  "issns": [
+    "1529-3181"
+  ],
+  "posicionFirma": 2,
+  "gradoCodigo": "070",
+  "jcr": {
+    "year": 2025,
+    "categoria": "COMPUTER SCIENCE, INFORMATION SYSTEMS",
+    "indiceImpacto": "2.6",
+    "quartile": "Q3",
+    "posicion": 155,
+    "numRevistas": 266,
+    "dentro25": false
+  },
+  "autores": [
+    {
+      "nombre": "I.",
+      "apellido1": "Inventado",
+      "firma": "Inventado, I.",
+      "posicion": 1
+    },
+    {
+      "nombre": "J.",
+      "apellido1": "Ejemplo",
+      "firma": "Ejemplo, J.",
+      "posicion": 2
+    }
+  ]
+}

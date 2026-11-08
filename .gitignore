@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+
+# CVN cookie cache (auto-extracted by --auth)
+.cvn-cli/
+
+# Logs
+*.log
+
+# Playwright
+.playwright-mcp/
+
+# OS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Debug
+debug-screenshot.png
+
+backup/
+backups/
+
+# Local authentication, exports and browser captures
+.env.*
+!.env.example
+*.har
+cookies.json
+clarivate.json
+captures/*.png
+captures/*.html
+captures/*.json
+tmp/

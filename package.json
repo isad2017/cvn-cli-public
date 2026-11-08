@@ -1,0 +1,31 @@
+{
+  "name": "cvn-cli",
+  "version": "0.1.0",
+  "description": "CLI to automate FECYT CVN editor (https://editor.cvn.fecyt.es)",
+  "type": "module",
+  "bin": {
+    "cvn-cli": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "profile": "node src/cli.js --profile",
+    "auth:install-host": "node scripts/install-native-host.mjs",
+    "test": "node --test src/__tests__/*.test.js"
+  },
+  "keywords": [
+    "cvn",
+    "fecyt",
+    "curriculum",
+    "cli",
+    "gwt-rpc"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^12.1.0",
+    "dotenv": "^17.4.2",
+    "playwright": "^1.61.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

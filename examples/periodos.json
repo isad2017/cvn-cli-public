@@ -1,0 +1,57 @@
+{
+  "schema": "cvn-cli.periodos.v1",
+  "persona": "Persona de Ejemplo",
+  "fechaResumen": "2022-04-01",
+  "periodos": [
+    {
+      "nombreActuacion": "Quinquenio",
+      "tipoActividad": "Docente",
+      "fechaObtencion": "01/03/2006",
+      "anioInicio": 2001,
+      "anioFinalizacion": 2006,
+      "periodoCubierto": 5,
+      "calificacion": "Aceptado",
+      "entidadAcreditante": "Universidad de Ejemplo",
+      "categoriaAsignada": "DEMO-A"
+    },
+    {
+      "nombreActuacion": "Quinquenio",
+      "tipoActividad": "Docente",
+      "fechaObtencion": "01/03/2011",
+      "anioInicio": 2006,
+      "anioFinalizacion": 2011,
+      "periodoCubierto": 5,
+      "calificacion": "Aceptado",
+      "entidadAcreditante": "Universidad de Ejemplo",
+      "categoriaAsignada": "DEMO-A"
+    },
+    {
+      "nombreActuacion": "Quinquenio",
+      "tipoActividad": "Docente",
+      "fechaObtencion": "01/03/2016",
+      "anioInicio": 2011,
+      "anioFinalizacion": 2016,
+      "periodoCubierto": 5,
+      "calificacion": "Aceptado",
+      "entidadAcreditante": "Universidad de Ejemplo",
+      "categoriaAsignada": "DEMO-A"
+    },
+    {
+      "nombreActuacion": "Quinquenio",
+      "tipoActividad": "Docente",
+      "fechaObtencion": "01/03/2021",
+      "anioInicio": 2016,
+      "anioFinalizacion": 2021,
+      "periodoCubierto": 5,
+      "calificacion": "Aceptado",
+      "entidadAcreditante": "Universidad de Ejemplo",
+      "categoriaAsignada": "DEMO-B"
+    },
+    {
+      "nombreActuacion": "Sexenio CNEAI",
+      "tipoActividad": "Investigación",
+      "fechaObtencion": "01/03/2022",
+      "tramoVivo": "Sí"
+    }
+  ]
+}
