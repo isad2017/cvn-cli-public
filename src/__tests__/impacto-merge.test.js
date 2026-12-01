@@ -273,32 +273,28 @@ test("DOI-less impacto merge preserves ISSN and adjusts its back-reference", () 
   assert.ok(!payload.includes("|040|10.0000/example.001|"));
 });
 
-test("DOI and ISSN each advance impacto references by two object slots", () => {
-  const d = parsePublicacionDetailForMerge(detailBody);
-  d.issn = "2352-7110";
-  d.issnCvnId = 985000001;
-  const payload = buildPersistirImpactoPayload(
-    d,
-    {
+test("impacto references use the correct object index for two and five authors", () => {
+  for (const [authorCount, expectedBackref] of [[2, -55], [5, -70]]) {
+    const detail = parsePublicacionDetailForMerge(detailBody);
+    detail.autores = detail.autores.slice(0, authorCount);
+    detail.numTotalAutores = authorCount;
+    detail.issn = "2352-7110";
+    detail.issnCvnId = 985000001;
+    const jcr = {
       categoria: "COMPUTER SCIENCE, SOFTWARE ENGINEERING",
       indiceImpacto: "1.9",
       posicion: 78,
       numRevistas: 128,
       dentro25: false,
-    },
-    985000002,
-  );
-  const tokens = payload.split("|");
-  const stringCount = Number(tokens[2]);
-  const stringTable = tokens.slice(3, 3 + stringCount);
-  const data = tokens.slice(3 + stringCount).map((token) => Number(token));
-  const impactoType = stringTable.indexOf(
-    "es.fecyt.cvn.codes.idBeans.beans.CvnCodeGroupId/487567415",
-  ) + 1;
-  const impactoStart = data.findIndex(
-    (token, index) => token === impactoType && data[index + 3] > 0,
-  );
-  assert.equal(data[impactoStart + 8], -70);
+    };
+    const tokens = buildPersistirImpactoPayload(detail, jcr, 985000002).split("|");
+    const data = tokens.slice(3 + Number(tokens[2])).map(Number);
+    assert.deepEqual(
+      data.filter((token) => token < -1),
+      Array(13).fill(expectedBackref),
+      `container and both impacto rows reference the same object with ${authorCount} authors`,
+    );
+  }
 });
 
 test("impacto merge normalizes a multi-valued ISSN field to one value", () => {

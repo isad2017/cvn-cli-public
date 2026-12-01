@@ -1804,16 +1804,6 @@ export function buildPersistirImpactoPayload(detail, jcr, itemId) {
   ].filter(Boolean);
   const hasDoi = Boolean(detail.doi);
   const externalBeanCount = Number(hasDoi) + issns.length;
-  // The impacto beans point back to their containing object. GWT assigns the
-  // negative object index from the graph emitted before the impacto block:
-  // six objects per author, one per scalar, plus identifier-specific objects.
-  // Verified capture: 5 authors + 10 scalars + DOI => -68. DOI and ISSN are
-  // both CvnExternalPKIdBean objects and therefore advance the graph by the
-  // same two object slots. Counting ISSN as one leaves every impacto parent
-  // reference off by one when a publication stores both identifiers.
-  const impactoBackref = -(
-    26 + 6 * N + scalarEmit.length + 2 * externalBeanCount
-  );
   const beanCount = scalarEmit.length + 1 /*fecha*/ + N /*authors*/ + externalBeanCount + 1 /*impacto container*/;
   ds.push(P.HashSet, -1, beanCount);
   for (const bean of scalarEmit) ds.push(...bean);
@@ -1822,7 +1812,9 @@ export function buildPersistirImpactoPayload(detail, jcr, itemId) {
   // of manufacturing a month from a string-table position.
   const publicationDate = detail.publicationDate || {};
   const publicationYear = Number(publicationDate.year ?? detail.year) || 0;
+  let dateObjectCount;
   if (String(publicationDateType).includes("DateDayMonthYearId")) {
+    dateObjectCount = 5;
     ds.push(
       P.PublicationDateType, 0,
       P.Integer, Number(publicationDate.day) || 0, 0,
@@ -1831,6 +1823,7 @@ export function buildPersistirImpactoPayload(detail, jcr, itemId) {
       -1, 0, P.Boolean, 0,
     );
   } else if (String(publicationDateType).includes("DateMonthYearId")) {
+    dateObjectCount = 4;
     ds.push(
       P.PublicationDateType, 0,
       P.Integer, Number(publicationDate.month) || 0, 0,
@@ -1839,6 +1832,7 @@ export function buildPersistirImpactoPayload(detail, jcr, itemId) {
     );
   } else {
     // Year-only date bean.
+    dateObjectCount = 3;
     ds.push(
       P.PublicationDateType, 0,
       P.Integer, publicationYear, 0, P.f140,
@@ -1883,6 +1877,17 @@ export function buildPersistirImpactoPayload(detail, jcr, itemId) {
   }
 
   // --- Impacto block (serialized twice: bean graph + grid cache) ---
+  // GWT back-references use the one-based index of the serialized object.
+  // Count the publication set and four impacto preamble objects. Each scalar
+  // has an id and a flag, and Double/Boolean scalars also box their value.
+  // Author beans emit five objects each, and external identifiers emit two.
+  const scalarObjectCount = scalarEmit.reduce(
+    (count, [type]) => count + (type === P.CvnDoubleId || type === P.CvnBooleanId ? 4 : 3),
+    0,
+  );
+  const impactoBackref = -(
+    1 + scalarObjectCount + dateObjectCount + 5 * N + 2 * externalBeanCount + 4
+  );
   // Preamble: CvnCodeGroupId|0|0|HashSet|CvnCodeGroupId|0|0|HashSet|-68|SEP
   const impactoPreamble = () => [
     P.CvnCodeGroupId, 0, 0, P.HashSet, P.CvnCodeGroupId, 0, 0, P.HashSet, impactoBackref, P.SEP,
