@@ -15,9 +15,9 @@ export const GWT = {
 
   // Strong-name hashes for each service (captured from browser traffic)
   STRONG_NAMES: {
-    LoginService: "CBE9B3048C5FA9C4C4EB01562FD49499",
+    LoginService: "61209EFFE17D3CFB210BBC97B335D25C",
     EditControlService: "D0C552E0CC6DA7B4B5A359EC42C6C364",
-    MenuControlService: "7D6B9761433978940A36CF208320A160",
+    MenuControlService: "B47174A943A97BF03DD332F3A3AC9F2C",
     DataGridControlService: "A83BA58D7E432EA393954A6E3BC84CA1",
   },
 
@@ -34,7 +34,7 @@ export const GWT = {
   },
 
   // GWT permutation hash (changes per deployment)
-  PERMUTATION: "51944CA4CC9DFBB76FE6AF3C497256EE",
+  PERMUTATION: "428E8FB11D015463204FC804AFC750C8",
 };
 
 // CVN section hash codes (URL fragments)
