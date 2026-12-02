@@ -44,7 +44,20 @@ export async function fetchGoogleScholarProfile(opts) {
     });
     const page = await context.newPage();
 
-    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 });
+    const response = await page.goto(url, {
+      waitUntil: "domcontentloaded",
+      timeout: 30000,
+    });
+    if (
+      response?.status() === 429 || new URL(page.url()).pathname.startsWith("/sorry/")
+    ) {
+      throw new Error(
+        "Google Scholar blocked the profile request (unusual traffic or HTTP 429).",
+      );
+    }
+    if (response && !response.ok()) {
+      throw new Error(`Google Scholar profile request failed (HTTP ${response.status()}).`);
+    }
     await page.waitForTimeout(2000);
 
     // Dismiss Google consent banner if present
@@ -84,7 +97,7 @@ export async function fetchGoogleScholarProfile(opts) {
         affiliation: "",
         citations: 0,
         citations5y: 0,
-        hIndex: 0,
+        hIndex: null,
         hIndex5y: 0,
         i10Index: 0,
         i10Index5y: 0,
@@ -108,14 +121,15 @@ export async function fetchGoogleScholarProfile(opts) {
           if (cells.length < 3) continue;
 
           const label = (cells[0].textContent || "").trim().toLowerCase();
-          const all = parseInt(cells[1]?.textContent?.trim() || "0", 10) || 0;
+          const allText = cells[1].textContent.trim();
+          const all = parseInt(allText, 10) || 0;
           const fiveY = parseInt(cells[2]?.textContent?.trim() || "0", 10) || 0;
 
           if (label.includes("citation")) {
             result.citations = all;
             result.citations5y = fiveY;
           } else if (label.includes("h-index")) {
-            result.hIndex = all;
+            result.hIndex = /^\d+$/.test(allText) ? Number(allText) : null;
             result.hIndex5y = fiveY;
           } else if (label.includes("i10-index")) {
             result.i10Index = all;
@@ -147,6 +161,9 @@ export async function fetchGoogleScholarProfile(opts) {
       return result;
     });
 
+    if (!data.name || data.hIndex === null) {
+      throw new Error("Google Scholar did not return a readable profile with an h-index.");
+    }
     return data;
   } finally {
     await browser.close();
