@@ -58,6 +58,79 @@ test("parsePublicacionesResponse extracts summary fields + itemId", () => {
   }
 });
 
+test("parsePublicacionesResponse maps entries by field code, not by position", () => {
+  // The live grid serializes the columns as journal, fuente, tipo, título,
+  // fecha — a different order than the older fixture. Rows after the first
+  // reference the first row's strings by back-reference.
+  const stringTable = [
+    "java.util.HashMap/1797211028",
+    "java.lang.String/2004016611",
+    "060.010.010.210",
+    "Journal A",
+    "060.010.010.550",
+    "",
+    "060.010.010.010",
+    "Artículo científico",
+    "060.010.010.030",
+    "Title A",
+    "060.010.010.140",
+    "01/2026",
+    "java.lang.Integer/3438268394",
+    "RowWrapper",
+    "Title B",
+  ];
+  const STRING = 2;
+  const row = (itemId, entries) => [
+    14, 13, itemId,
+    1, 5,
+    ...entries,
+  ];
+  const toks = [
+    ...row(1111111111, [
+      STRING, 3, STRING, 4, // journal
+      STRING, 5, STRING, 6, // fuente
+      STRING, 7, STRING, 8, // tipo
+      STRING, 9, STRING, 10, // título
+      STRING, 11, STRING, 12, // fecha
+    ]),
+    ...row(2222222222, [
+      -20, -21, // journal (backref)
+      -22, -23, // fuente (backref to "")
+      -24, -25, // tipo (backref)
+      -26, STRING, 15, // título (new string)
+      -28, -29, // fecha (backref)
+    ]),
+  ];
+  const body = "//OK" + JSON.stringify([...toks.reverse(), stringTable, 0, 7]);
+
+  const pubs = parsePublicacionesResponse(body);
+  assert.equal(pubs.length, 2);
+  assert.deepEqual(
+    {
+      titulo: pubs[0].titulo,
+      nombrePublicacion: pubs[0].nombrePublicacion,
+      tipo: pubs[0].tipo,
+      fecha: pubs[0].fecha,
+      fuente: pubs[0].fuente,
+      itemId: pubs[0].itemId,
+    },
+    {
+      titulo: "Title A",
+      nombrePublicacion: "Journal A",
+      tipo: "Artículo científico",
+      fecha: "01/2026",
+      fuente: "",
+      itemId: 1111111111,
+    },
+  );
+  // Back-references must resolve to the first row's values.
+  assert.equal(pubs[1].titulo, "Title B");
+  assert.equal(pubs[1].nombrePublicacion, "Journal A");
+  assert.equal(pubs[1].tipo, "Artículo científico");
+  assert.equal(pubs[1].fecha, "01/2026");
+  assert.equal(pubs[1].itemId, 2222222222);
+});
+
 // --- Detail parser ---
 
 test("parsePublicacionDetailResponse extracts all detail fields", () => {
